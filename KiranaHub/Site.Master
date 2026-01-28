@@ -1,0 +1,212 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="KiranaHub.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <asp:ContentPlaceHolder ID="TitleContent" runat="server" />
+    </title>
+    <link rel="stylesheet" href="~/assets/css/Site.css?v=<%= DateTime.Now.Ticks %>" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" EnablePageMethods="true"></asp:ScriptManager>
+        <header>
+            <div class="top-notification">
+                <i class="ri-gift-line"></i>Get 20% OFF your first order | Free Shipping on Orders Over $50
+            </div>
+            <nav class="navbar">
+                <div class="hamburger-menu" id="hamburgerMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <a href="Index.aspx" class="logo-container">
+                    <img src="/assets/images/logo.png" alt="KiranaHub Logo">
+                    <span>KiranaHub</span>
+                </a>
+                <div class="nav-menu" id="navMenu">
+                    <a href="/Pages/Index.aspx">Home</a>
+                    <a href="/Pages/About.aspx">About Us</a>
+                    <a href="/Pages/Products.aspx">Products</a>
+                </div>
+                <div class="advanced-search" id="searchBar">
+                    <asp:TextBox ID="txtSearch" runat="server"
+                        placeholder="Search fresh groceries, vegetables, fruits..."
+                        CssClass="search-input"></asp:TextBox>
+                    <asp:LinkButton ID="btnSearch" runat="server"
+                        OnClick="btnSearch_Click"
+                        CssClass="search-icon-button">
+                        <i class="ri-search-line"></i>
+                    </asp:LinkButton>
+                </div>
+                <div class="user-actions">
+                    <!-- Search toggle for mobile -->
+                    <div class="icon-container search-toggle" id="searchToggle">
+                    </div>
+                    <!-- Cart icon -->
+                    <div class="icon-container">
+                        <div id="cartSection" runat="server">
+                            <a href='/Pages/User/Login.aspx' class='cart-link'>
+                                <img src='/assets/images/cart-icon.png' alt='Cart'>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Authentication Section -->
+                    <asp:ContentPlaceHolder ID="AuthContent" runat="server">
+                        <div id="authSection" runat="server">
+                            <div class="auth-buttons">
+                                <a href="/Pages/User/Login.aspx" class="btn btn-login">Login</a>
+                                <a href="/Pages/User/Signup.aspx" class="btn btn-signup">Sign Up</a>
+                            </div>
+                        </div>
+                    </asp:ContentPlaceHolder>
+                </div>
+            </nav>
+        </header>
+        <div class="menu-overlay" id="menuOverlay"></div>
+
+        <!-- Main Content -->
+        <main>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+
+        <!-- Footer -->
+        <asp:ContentPlaceHolder ID="FooterContent" runat="server">
+            <footer>
+                <div class="footer-content">
+                    <!-- About Section -->
+                    <div class="footer-section about-section">
+                        <div class="footer-logo">
+                            <img src="/assets/images/logo.png" alt="KiranaHub Logo">
+                            <span>KiranaHub</span>
+                        </div>
+                        <p class="footer-about-text">Your trusted partner for fresh, organic groceries delivered with care.</p>
+                        <div class="social-links">
+                            <a href="#" class="facebook" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
+                            <a href="#" class="instagram" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+                            <a href="#" class="pinterest" aria-label="Pinterest"><i class="ri-pinterest-fill"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links Section -->
+                    <div class="footer-section links-section">
+                        <h3>Shop Categories</h3>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="ri-leaf-line"></i>Fresh Vegetables</a></li>
+                            <li><a href="#"><i class="ri-cloud-line"></i>Organic Fruits</a></li>
+                            <li><a href="#"><i class="ri-cup-line"></i>Dairy & Eggs</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Customer Service Section -->
+                    <div class="footer-section service-section">
+                        <h3>Customer Service</h3>
+                        <ul class="footer-links">
+                            <li><a href="/Pages/About.aspx"><i class="ri-customer-service-line"></i>About Us</a></li>
+                            <li><a href="/Pages/About.aspx#contact"><i class="ri-customer-service-line"></i>Contact Us</a></li>
+                            <li><a href="/Pages/About.aspx#faqs"><i class="ri-question-line"></i>FAQs</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter Section -->
+                    <div class="footer-section newsletter-section">
+                        <h3>Stay Updated</h3>
+                        <p class="newsletter-text">Subscribe for weekly deals, recipes, and fresh updates!</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Your email address" aria-label="Email for newsletter">
+                            <button class="subscribe-btn">
+                                <i class="ri-send-plane-fill"></i>Subscribe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <div class="footer-legal">
+                        <a href="#">Privacy Policy</a>
+                        <span>|</span>
+                        <a href="#">Terms of Service</a>
+                    </div>
+                    <p class="copyright">&copy; 2025 KiranaHub. All rights reserved. Freshness Guaranteed.</p>
+                </div>
+            </footer>
+        </asp:ContentPlaceHolder>
+    </form>
+    <script src="<%= ResolveUrl("~/Assets/JavaScript/KiranaHub.js") %>"></script>
+
+
+    <script>
+        // Get all navigation links
+        const navLinks = document.querySelectorAll('.nav-menu a');
+
+        // Add click event listener to each link
+        navLinks.forEach(link => {
+            link.addEventListener('click', function () {
+                // First remove active class from all links
+                navLinks.forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                // Add active class to the clicked link
+                this.classList.add('active');
+
+                // Store the active link in localStorage to maintain state across page loads
+                localStorage.setItem('activeNavLink', this.getAttribute('href'));
+            });
+        });
+
+        // Check if there's a stored active link and apply the active class
+        const activeLink = localStorage.getItem('activeNavLink');
+        if (activeLink) {
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === activeLink) {
+                    link.classList.add('active');
+                }
+            });
+        } else {
+            // Default to first link if no active link is stored
+            navLinks[0].classList.add('active');
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            const hamburgerMenu = document.getElementById('hamburgerMenu');
+            const navMenu = document.getElementById('navMenu');
+            const searchToggle = document.getElementById('searchToggle');
+            const searchBar = document.getElementById('searchBar');
+            const menuOverlay = document.getElementById('menuOverlay');
+
+            hamburgerMenu.addEventListener('click', function () {
+                hamburgerMenu.classList.toggle('active');
+                navMenu.classList.toggle('active');
+                menuOverlay.classList.toggle('active');
+
+                // Close search bar if open
+                if (searchBar.classList.contains('active')) {
+                    searchBar.classList.remove('active');
+                }
+            });
+
+            searchToggle.addEventListener('click', function () {
+                searchBar.classList.toggle('active');
+
+                // Close menu if open
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    hamburgerMenu.classList.remove('active');
+                    menuOverlay.classList.remove('active');
+                }
+            });
+
+            menuOverlay.addEventListener('click', function () {
+                navMenu.classList.remove('active');
+                hamburgerMenu.classList.remove('active');
+                menuOverlay.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35919.96 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KiranaHub", "KiranaHub\KiranaHub.csproj", "{22AFF755-F66A-458F-A9A9-CA62DD6A056E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{22AFF755-F66A-458F-A9A9-CA62DD6A056E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22AFF755-F66A-458F-A9A9-CA62DD6A056E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22AFF755-F66A-458F-A9A9-CA62DD6A056E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22AFF755-F66A-458F-A9A9-CA62DD6A056E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5113446A-B67B-4E03-8C8D-0413F12E9592}
+	EndGlobalSection
+EndGlobal
